@@ -1,8 +1,8 @@
 === Product Enquiry for WooCommerce — Digitrix ===
-Contributors: digitrix
+Contributors: digitrixplugins
 Tags: woocommerce, product enquiry, ask a question, whatsapp, catalog mode
 Requires at least: 6.0
-Tested up to: 6.7
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
@@ -21,10 +21,14 @@ Product Enquiry for WooCommerce — Digitrix is a small, focused plugin for stor
 * **Catalog mode:** optionally hide Add to Cart buttons so the store works as an enquiry-only catalog. Off by default; prices stay visible.
 * **Message template** with placeholders `{product}`, `{price}`, `{url}` and `{site_name}`, used in both the form and the WhatsApp message.
 * **Spam basics built in:** nonce verification, a honeypot field, and full server-side validation and sanitization.
-* **Lightweight and private:** no external services, no tracking, no accounts, no upsell screens. The plugin stores only its settings.
+* **Lightweight and private:** no tracking, no accounts, no upsell screens. The plugin stores only its settings. See "Privacy and external services" below for how email and the optional WhatsApp link work.
 * **Safe by default:** if WooCommerce is inactive, the plugin shows an admin notice instead of causing an error.
 
 Settings live under **WooCommerce → Product Enquiry** and require the `manage_woocommerce` capability.
+
+== Privacy and external services ==
+
+Enquiries are sent by email using your site's own mail setup (wp_mail) to the recipient you choose; they are not stored in the database and are not sent to the plugin author or any third party by this plugin. The optional WhatsApp button is a plain https://wa.me/ link: clicking it opens WhatsApp (a service of Meta) with a prefilled message, and the customer presses send themselves. Nothing is sent automatically. The plugin contains no tracking and stores only its settings.
 
 == Installation ==
 
