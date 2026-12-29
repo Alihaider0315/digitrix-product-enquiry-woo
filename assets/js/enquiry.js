@@ -1,5 +1,5 @@
 /**
- * Product Enquiry for WooCommerce — Digitrix.
+ * Digitrix Product Enquiry.
  * Opens the shared enquiry modal, submits via AJAX without a page reload.
  * No dependencies (vanilla JS).
  */

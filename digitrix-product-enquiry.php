@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Product Enquiry for WooCommerce — Digitrix
+ * Plugin Name:       Digitrix Product Enquiry
  * Plugin URI:        https://digitrix.net
  * Description:       Add an enquiry button and form to WooCommerce products, with an optional WhatsApp button. Enquiries arrive by email.
  * Version:           1.0.0
@@ -8,7 +8,7 @@
  * Author URI:        https://digitrix.net
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       digitrix-product-enquiry-woo
+ * Text Domain:       digitrix-product-enquiry
  * Domain Path:       /languages
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -49,7 +49,7 @@ function dpew_woocommerce_missing_notice() {
 	<div class="notice notice-warning">
 		<p>
 			<?php
-			echo esc_html__( 'Product Enquiry for WooCommerce — Digitrix requires WooCommerce to be installed and active. The enquiry features are disabled until WooCommerce is active.', 'digitrix-product-enquiry-woo' );
+			echo esc_html__( 'Digitrix Product Enquiry requires WooCommerce to be installed and active. The enquiry features are disabled until WooCommerce is active.', 'digitrix-product-enquiry' );
 			?>
 		</p>
 	</div>

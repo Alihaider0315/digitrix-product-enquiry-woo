@@ -51,7 +51,7 @@ class DPEW_Ajax {
 	public function handle() {
 		if ( ! DPEW_Settings::get( 'enabled', 0 ) ) {
 			wp_send_json_error(
-				array( 'message' => __( 'Product enquiries are currently disabled.', 'digitrix-product-enquiry-woo' ) ),
+				array( 'message' => __( 'Product enquiries are currently disabled.', 'digitrix-product-enquiry' ) ),
 				403
 			);
 		}
@@ -63,7 +63,7 @@ class DPEW_Ajax {
 		$honeypot = isset( $_POST['dpew_website'] ) ? sanitize_text_field( wp_unslash( $_POST['dpew_website'] ) ) : '';
 		if ( '' !== $honeypot ) {
 			wp_send_json_success(
-				array( 'message' => __( 'Thank you — your enquiry has been sent. We will reply to your email.', 'digitrix-product-enquiry-woo' ) )
+				array( 'message' => __( 'Thank you — your enquiry has been sent. We will reply to your email.', 'digitrix-product-enquiry' ) )
 			);
 		}
 
@@ -77,28 +77,28 @@ class DPEW_Ajax {
 		$product = $product_id ? wc_get_product( $product_id ) : null;
 		if ( ! $product ) {
 			wp_send_json_error(
-				array( 'message' => __( 'This product could not be found. Please reload the page and try again.', 'digitrix-product-enquiry-woo' ) ),
+				array( 'message' => __( 'This product could not be found. Please reload the page and try again.', 'digitrix-product-enquiry' ) ),
 				400
 			);
 		}
 
 		if ( '' === $name ) {
 			wp_send_json_error(
-				array( 'message' => __( 'Please enter your name.', 'digitrix-product-enquiry-woo' ) ),
+				array( 'message' => __( 'Please enter your name.', 'digitrix-product-enquiry' ) ),
 				400
 			);
 		}
 
 		if ( '' === $email || ! is_email( $email ) ) {
 			wp_send_json_error(
-				array( 'message' => __( 'Please enter a valid email address so we can reply.', 'digitrix-product-enquiry-woo' ) ),
+				array( 'message' => __( 'Please enter a valid email address so we can reply.', 'digitrix-product-enquiry' ) ),
 				400
 			);
 		}
 
 		if ( '' === trim( $message ) ) {
 			wp_send_json_error(
-				array( 'message' => __( 'Please write a short message.', 'digitrix-product-enquiry-woo' ) ),
+				array( 'message' => __( 'Please write a short message.', 'digitrix-product-enquiry' ) ),
 				400
 			);
 		}
@@ -106,14 +106,14 @@ class DPEW_Ajax {
 		$recipient = DPEW_Settings::recipient_email();
 		if ( '' === $recipient || ! is_email( $recipient ) ) {
 			wp_send_json_error(
-				array( 'message' => __( 'Enquiries cannot be sent right now because no recipient email is configured. Please contact the store directly.', 'digitrix-product-enquiry-woo' ) ),
+				array( 'message' => __( 'Enquiries cannot be sent right now because no recipient email is configured. Please contact the store directly.', 'digitrix-product-enquiry' ) ),
 				500
 			);
 		}
 
 		$subject = sprintf(
 			/* translators: 1: product name, 2: site name. */
-			__( 'Product enquiry: %1$s (%2$s)', 'digitrix-product-enquiry-woo' ),
+			__( 'Product enquiry: %1$s (%2$s)', 'digitrix-product-enquiry' ),
 			$product->get_name(),
 			get_bloginfo( 'name' )
 		);
@@ -121,48 +121,48 @@ class DPEW_Ajax {
 		$lines   = array();
 		$lines[] = sprintf(
 			/* translators: %s: product name. */
-			__( 'Product: %s', 'digitrix-product-enquiry-woo' ),
+			__( 'Product: %s', 'digitrix-product-enquiry' ),
 			$product->get_name()
 		);
 		$lines[] = sprintf(
 			/* translators: %s: product URL. */
-			__( 'Product link: %s', 'digitrix-product-enquiry-woo' ),
+			__( 'Product link: %s', 'digitrix-product-enquiry' ),
 			get_permalink( $product->get_id() )
 		);
 		if ( '' !== (string) $product->get_price() ) {
 			$lines[] = sprintf(
 				/* translators: %s: product price. */
-				__( 'Price: %s', 'digitrix-product-enquiry-woo' ),
+				__( 'Price: %s', 'digitrix-product-enquiry' ),
 				html_entity_decode( wp_strip_all_tags( wc_price( $product->get_price() ) ), ENT_QUOTES, 'UTF-8' )
 			);
 		}
 		$lines[] = '';
 		$lines[] = sprintf(
 			/* translators: %s: customer name. */
-			__( 'Name: %s', 'digitrix-product-enquiry-woo' ),
+			__( 'Name: %s', 'digitrix-product-enquiry' ),
 			$name
 		);
 		$lines[] = sprintf(
 			/* translators: %s: customer email. */
-			__( 'Email: %s', 'digitrix-product-enquiry-woo' ),
+			__( 'Email: %s', 'digitrix-product-enquiry' ),
 			$email
 		);
 		if ( '' !== $phone ) {
 			$lines[] = sprintf(
 				/* translators: %s: customer phone. */
-				__( 'Phone: %s', 'digitrix-product-enquiry-woo' ),
+				__( 'Phone: %s', 'digitrix-product-enquiry' ),
 				$phone
 			);
 		}
 		if ( $quantity > 0 ) {
 			$lines[] = sprintf(
 				/* translators: %d: requested quantity. */
-				__( 'Quantity: %d', 'digitrix-product-enquiry-woo' ),
+				__( 'Quantity: %d', 'digitrix-product-enquiry' ),
 				$quantity
 			);
 		}
 		$lines[] = '';
-		$lines[] = __( 'Message:', 'digitrix-product-enquiry-woo' );
+		$lines[] = __( 'Message:', 'digitrix-product-enquiry' );
 		$lines[] = $message;
 
 		$headers = array(
@@ -174,13 +174,13 @@ class DPEW_Ajax {
 
 		if ( ! $sent ) {
 			wp_send_json_error(
-				array( 'message' => __( 'Your enquiry could not be sent. Please try again, or contact the store directly.', 'digitrix-product-enquiry-woo' ) ),
+				array( 'message' => __( 'Your enquiry could not be sent. Please try again, or contact the store directly.', 'digitrix-product-enquiry' ) ),
 				500
 			);
 		}
 
 		wp_send_json_success(
-			array( 'message' => __( 'Thank you — your enquiry has been sent. We will reply to your email.', 'digitrix-product-enquiry-woo' ) )
+			array( 'message' => __( 'Thank you — your enquiry has been sent. We will reply to your email.', 'digitrix-product-enquiry' ) )
 		);
 	}
 }

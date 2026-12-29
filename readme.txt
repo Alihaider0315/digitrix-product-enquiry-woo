@@ -1,4 +1,4 @@
-=== Product Enquiry for WooCommerce — Digitrix ===
+=== Digitrix Product Enquiry ===
 Contributors: digitrixplugins
 Tags: woocommerce, product enquiry, ask a question, whatsapp, catalog mode
 Requires at least: 6.0
@@ -12,7 +12,7 @@ Add an "Ask About This Product" enquiry button and form to WooCommerce products,
 
 == Description ==
 
-Product Enquiry for WooCommerce — Digitrix is a small, focused plugin for stores where customers ask before they buy — wholesale and B2B catalogs, high-value items, made-to-order products, or anything sold by quotation:
+Digitrix Product Enquiry is a small, focused plugin for stores where customers ask before they buy — wholesale and B2B catalogs, high-value items, made-to-order products, or anything sold by quotation:
 
 * **Enquiry button + form:** an "Ask About This Product" button (your own text) opens a clean, accessible form — name, email, optional phone and quantity, and a message prefilled from your template. It submits without a page reload and shows a clear success or error message.
 * **Enquiries by email:** each enquiry is emailed to the address you choose (or your site admin email) with the product name, link and price, and Reply-To set to the customer so you can answer directly. Enquiries are **not stored in the database** in this version.
@@ -32,7 +32,7 @@ Enquiries are sent by email using your site's own mail setup (wp_mail) to the re
 
 == Installation ==
 
-1. Upload the `digitrix-product-enquiry-woo` folder to `/wp-content/plugins/`, or install the plugin through the WordPress plugins screen.
+1. Upload the `digitrix-product-enquiry` folder to `/wp-content/plugins/`, or install the plugin through the WordPress plugins screen.
 2. Activate the plugin through the 'Plugins' screen in WordPress. WooCommerce must be installed and active.
 3. Go to **WooCommerce → Product Enquiry**: set the button text, choose where it shows, enter the email address that should receive enquiries, and optionally add your WhatsApp number (full international format with country code).
 4. Open a product page, click the enquiry button, and send yourself a test enquiry to confirm the email arrives.

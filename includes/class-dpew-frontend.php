@@ -123,9 +123,9 @@ class DPEW_Frontend {
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'dpew_enquiry' ),
 				'i18n'    => array(
-					'sending' => __( 'Sending…', 'digitrix-product-enquiry-woo' ),
-					'success' => __( 'Thank you — your enquiry has been sent. We will reply to your email.', 'digitrix-product-enquiry-woo' ),
-					'error'   => __( 'Something went wrong. Please check the form and try again.', 'digitrix-product-enquiry-woo' ),
+					'sending' => __( 'Sending…', 'digitrix-product-enquiry' ),
+					'success' => __( 'Thank you — your enquiry has been sent. We will reply to your email.', 'digitrix-product-enquiry' ),
+					'error'   => __( 'Something went wrong. Please check the form and try again.', 'digitrix-product-enquiry' ),
 				),
 			)
 		);
@@ -230,39 +230,39 @@ class DPEW_Frontend {
 		<div class="dpew-modal" id="dpew-modal" hidden>
 			<div class="dpew-modal-backdrop" data-dpew-close></div>
 			<div class="dpew-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="dpew-modal-title">
-				<button type="button" class="dpew-modal-close" data-dpew-close aria-label="<?php echo esc_attr__( 'Close enquiry form', 'digitrix-product-enquiry-woo' ); ?>">&times;</button>
-				<h2 id="dpew-modal-title"><?php echo esc_html__( 'Product enquiry', 'digitrix-product-enquiry-woo' ); ?></h2>
+				<button type="button" class="dpew-modal-close" data-dpew-close aria-label="<?php echo esc_attr__( 'Close enquiry form', 'digitrix-product-enquiry' ); ?>">&times;</button>
+				<h2 id="dpew-modal-title"><?php echo esc_html__( 'Product enquiry', 'digitrix-product-enquiry' ); ?></h2>
 				<p class="dpew-modal-product" id="dpew-modal-product"></p>
 				<form id="dpew-enquiry-form" novalidate>
 					<input type="hidden" name="product_id" id="dpew-product-id" value="" />
 					<p class="dpew-honeypot" aria-hidden="true">
-						<label><?php echo esc_html__( 'Leave this field empty', 'digitrix-product-enquiry-woo' ); ?>
+						<label><?php echo esc_html__( 'Leave this field empty', 'digitrix-product-enquiry' ); ?>
 							<input type="text" name="dpew_website" tabindex="-1" autocomplete="off" value="" />
 						</label>
 					</p>
 					<p>
-						<label for="dpew-name"><?php echo esc_html__( 'Your name', 'digitrix-product-enquiry-woo' ); ?> <span aria-hidden="true">*</span></label>
+						<label for="dpew-name"><?php echo esc_html__( 'Your name', 'digitrix-product-enquiry' ); ?> <span aria-hidden="true">*</span></label>
 						<input type="text" id="dpew-name" name="name" required autocomplete="name" />
 					</p>
 					<p>
-						<label for="dpew-email"><?php echo esc_html__( 'Your email', 'digitrix-product-enquiry-woo' ); ?> <span aria-hidden="true">*</span></label>
+						<label for="dpew-email"><?php echo esc_html__( 'Your email', 'digitrix-product-enquiry' ); ?> <span aria-hidden="true">*</span></label>
 						<input type="email" id="dpew-email" name="email" required autocomplete="email" />
 					</p>
 					<p>
-						<label for="dpew-phone"><?php echo esc_html__( 'Phone (optional)', 'digitrix-product-enquiry-woo' ); ?></label>
+						<label for="dpew-phone"><?php echo esc_html__( 'Phone (optional)', 'digitrix-product-enquiry' ); ?></label>
 						<input type="tel" id="dpew-phone" name="phone" autocomplete="tel" />
 					</p>
 					<p>
-						<label for="dpew-quantity"><?php echo esc_html__( 'Quantity (optional)', 'digitrix-product-enquiry-woo' ); ?></label>
+						<label for="dpew-quantity"><?php echo esc_html__( 'Quantity (optional)', 'digitrix-product-enquiry' ); ?></label>
 						<input type="number" id="dpew-quantity" name="quantity" min="1" step="1" inputmode="numeric" />
 					</p>
 					<p>
-						<label for="dpew-message"><?php echo esc_html__( 'Message', 'digitrix-product-enquiry-woo' ); ?> <span aria-hidden="true">*</span></label>
+						<label for="dpew-message"><?php echo esc_html__( 'Message', 'digitrix-product-enquiry' ); ?> <span aria-hidden="true">*</span></label>
 						<textarea id="dpew-message" name="message" rows="4" required></textarea>
 					</p>
 					<p class="dpew-form-status" id="dpew-form-status" role="status" aria-live="polite"></p>
 					<p>
-						<button type="submit" class="button alt dpew-submit" id="dpew-submit"><?php echo esc_html__( 'Send enquiry', 'digitrix-product-enquiry-woo' ); ?></button>
+						<button type="submit" class="button alt dpew-submit" id="dpew-submit"><?php echo esc_html__( 'Send enquiry', 'digitrix-product-enquiry' ); ?></button>
 					</p>
 				</form>
 			</div>

@@ -1,6 +1,6 @@
 <?php
 /**
- * Uninstall cleanup for Product Enquiry for WooCommerce — Digitrix.
+ * Uninstall cleanup for Digitrix Product Enquiry.
  *
  * Removes the plugin settings option. The plugin stores nothing else:
  * enquiries are emailed to the store and are never saved in the
