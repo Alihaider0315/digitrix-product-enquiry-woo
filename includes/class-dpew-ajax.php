@@ -133,7 +133,7 @@ class DPEW_Ajax {
 			$lines[] = sprintf(
 				/* translators: %s: product price. */
 				__( 'Price: %s', 'digitrix-product-enquiry-woo' ),
-				wp_strip_all_tags( wc_price( $product->get_price() ) )
+				html_entity_decode( wp_strip_all_tags( wc_price( $product->get_price() ) ), ENT_QUOTES, 'UTF-8' )
 			);
 		}
 		$lines[] = '';

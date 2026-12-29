@@ -28,16 +28,6 @@ define( 'DPEW_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DPEW_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
 /**
- * Load the plugin text domain for translations.
- *
- * @return void
- */
-function dpew_load_textdomain() {
-	load_plugin_textdomain( 'digitrix-product-enquiry-woo', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
-}
-add_action( 'plugins_loaded', 'dpew_load_textdomain', 1 );
-
-/**
  * Check whether WooCommerce is active.
  *
  * @return bool

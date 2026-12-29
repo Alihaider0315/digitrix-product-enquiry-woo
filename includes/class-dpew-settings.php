@@ -123,7 +123,7 @@ class DPEW_Settings {
 
 		$price = '';
 		if ( $product && method_exists( $product, 'get_price' ) && '' !== (string) $product->get_price() ) {
-			$price = wp_strip_all_tags( wc_price( $product->get_price() ) );
+			$price = html_entity_decode( wp_strip_all_tags( wc_price( $product->get_price() ) ), ENT_QUOTES, 'UTF-8' );
 		}
 
 		$replacements = array(
