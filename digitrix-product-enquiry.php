@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Digitrix Product Enquiry
- * Plugin URI:        https://digitrix.net
+ * Plugin URI:        https://digitrix.net/plugins/digitrix-product-enquiry/
  * Description:       Add an enquiry button and form to WooCommerce products, with an optional WhatsApp button. Enquiries arrive by email.
  * Version:           1.0.0
  * Author:            Digitrix
